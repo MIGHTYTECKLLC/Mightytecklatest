@@ -24,6 +24,7 @@
             background-color: #000;
             color: #ffffff;
             overflow-x: hidden;
+            width: 100%;
         }
 
         .heading-font { font-family: 'Syncopate', sans-serif; }
@@ -33,7 +34,7 @@
             display: flex;
             align-items: center;
             position: relative;
-            padding: 5rem 1rem;
+            padding: 6rem 1.5rem;
             overflow: hidden;
         }
 
@@ -43,6 +44,7 @@
             width: 100%; height: 100%;
             z-index: 0;
             opacity: 0.3;
+            pointer-events: none;
         }
 
         /* Jewelry Gradients */
@@ -56,20 +58,30 @@
             filter: blur(15px); 
             transition: all 2.0s cubic-bezier(0.16, 1, 0.3, 1); 
         }
-        .reveal-left { transform: translateX(-60px) skewX(-2deg); }
-        .reveal-right { transform: translateX(60px) skewX(2deg); }
-        .reveal-zoom { transform: scale(1.1); }
+        .reveal-left { transform: translateX(-30px) skewX(-1deg); }
+        .reveal-right { transform: translateX(30px) skewX(1deg); }
+        .reveal-zoom { transform: scale(1.05); }
         
+        @media (min-width: 768px) {
+            .reveal-left { transform: translateX(-60px) skewX(-2deg); }
+            .reveal-right { transform: translateX(60px) skewX(2deg); }
+            .reveal-zoom { transform: scale(1.1); }
+        }
+
         .active.reveal { opacity: 1; filter: blur(0); transform: translate(0) skewX(0) scale(1); }
 
         .glass-card {
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid rgba(255, 255, 255, 0.08);
             backdrop-filter: blur(15px);
-            border-radius: 2.5rem;
+            border-radius: 2rem;
             transition: transform 0.8s ease, border-color 0.8s ease;
         }
-        .glass-card:hover { border-color: var(--gold); transform: translateY(-10px); }
+        
+        @media (min-width: 768px) {
+            .glass-card { border-radius: 2.5rem; }
+            .glass-card:hover { border-color: var(--gold); transform: translateY(-10px); }
+        }
 
         .pricing-card { position: relative; overflow: hidden; }
         .pricing-card::after {
@@ -80,22 +92,33 @@
         .pricing-card:hover::after { left: 100%; }
 
         .btn-elite {
-            padding: 1rem 2rem;
+            padding: 0.8rem 1.5rem;
             border-radius: 9999px;
             font-weight: 800;
             letter-spacing: 0.15em;
             text-transform: uppercase;
-            font-size: 0.7rem;
+            font-size: 0.65rem;
             transition: all 0.4s;
+            display: inline-block;
+            text-align: center;
+        }
+        @media (min-width: 768px) {
+            .btn-elite { padding: 1rem 2rem; font-size: 0.7rem; }
+        }
+
+        /* Prevent text overflow on very small screens */
+        h1, h2 {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
     </style>
 </head>
 <body>
 
     <!-- Nav -->
-    <nav class="fixed top-0 w-full z-50 bg-black/40 backdrop-blur-xl border-b border-white/5">
-        <div class="max-w-7xl mx-auto px-8 py-5 flex justify-between items-center">
-            <div class="heading-font text-lg font-bold text-gold">MIGHTY TECK LLC</div>
+    <nav class="fixed top-0 w-full z-50 bg-black/60 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 py-4 md:py-5 flex justify-between items-center">
+            <div class="heading-font text-sm md:text-lg font-bold text-gold shrink-0">MIGHTY TECK LLC</div>
             <div class="hidden lg:flex space-x-10">
                 <a href="#home" class="text-[9px] font-bold tracking-[0.3em] uppercase text-gray-400 hover:text-white transition-colors">Intro</a>
                 <a href="#solutions" class="text-[9px] font-bold tracking-[0.3em] uppercase text-gray-400 hover:text-white transition-colors">Solutions</a>
@@ -103,25 +126,25 @@
                 <a href="#performance" class="text-[9px] font-bold tracking-[0.3em] uppercase text-gray-400 hover:text-white transition-colors">Performance</a>
                 <a href="#about" class="text-[9px] font-bold tracking-[0.3em] uppercase text-gray-400 hover:text-white transition-colors">Founder</a>
             </div>
-            <div class="flex items-center gap-6">
-                <a href="#pricing" class="btn-elite bg-white text-black hover:bg-gold">Get Access</a>
+            <div class="flex items-center">
+                <a href="#pricing" class="btn-elite bg-white text-black hover:bg-gold whitespace-nowrap">Get Access</a>
             </div>
         </div>
     </nav>
 
     <!-- Page 1: Diamond Theme (Hero) -->
-    <section id="home" class="bg-[#020617]">
+    <section id="home" class="bg-[#020617] pt-32 md:pt-20">
         <div id="diamond-canvas" class="canvas-bg"></div>
-        <div class="max-w-7xl mx-auto px-8 relative z-10 text-center md:text-left">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 relative z-10 text-center md:text-left">
             <div class="max-w-5xl reveal reveal-left">
-                <p class="text-diamond font-bold tracking-[0.8em] mb-8 uppercase text-xs">Mighty Teck Global Operations</p>
-                <h1 class="heading-font text-4xl md:text-7xl lg:text-8xl font-extrabold mb-10 tracking-tighter leading-[1.1] md:leading-[1.0]">
-                    DOMINATE <br> <span class="text-diamond">THE DIGITAL</span> <br> ECONOMY
+                <p class="text-diamond font-bold tracking-[0.4em] md:tracking-[0.8em] mb-6 md:mb-8 uppercase text-[10px] md:text-xs">Mighty Teck Global Operations</p>
+                <h1 class="heading-font text-3xl sm:text-4xl md:text-7xl lg:text-8xl font-extrabold mb-8 md:mb-10 tracking-tighter leading-[1.2] md:leading-[1.0]">
+                    DOMINATE <br class="hidden md:block"> <span class="text-diamond">THE DIGITAL</span> <br class="hidden md:block"> ECONOMY
                 </h1>
-                <p class="text-lg md:text-2xl font-light text-blue-100/60 mb-12 max-w-2xl leading-relaxed mx-auto md:mx-0">
+                <p class="text-base md:text-2xl font-light text-blue-100/60 mb-10 md:mb-12 max-w-2xl leading-relaxed mx-auto md:mx-0">
                     Engineering <span class="text-white font-bold underline decoration-blue-500">Global Market Entities</span>. From the heart of the USA to the core of India.
                 </p>
-                <div class="flex flex-wrap justify-center md:justify-start gap-6">
+                <div class="flex flex-col sm:flex-row justify-center md:justify-start gap-4 md:gap-6">
                     <a href="#pricing" class="btn-elite bg-blue-500 text-white shadow-[0_0_30px_rgba(59,130,246,0.3)]">Deploy My Brand</a>
                     <a href="#solutions" class="btn-elite border border-white/20 hover:bg-white/5">The Methodology</a>
                 </div>
@@ -132,28 +155,28 @@
     <!-- Page 2: Platinum Theme (Web Solutions) -->
     <section id="solutions" class="bg-[#111827]">
         <div id="platinum-canvas" class="canvas-bg"></div>
-        <div class="max-w-7xl mx-auto px-8 relative z-10 w-full">
-            <div class="grid lg:grid-cols-2 gap-24 items-center">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 relative z-10 w-full">
+            <div class="grid lg:grid-cols-2 gap-12 md:gap-24 items-center">
                 <div class="reveal reveal-left">
-                    <h2 class="heading-font text-5xl font-bold mb-10 text-platinum">RENOVATE <br>OR INNOVATE</h2>
-                    <p class="text-gray-400 text-xl leading-relaxed mb-12">
+                    <h2 class="heading-font text-3xl md:text-5xl font-bold mb-6 md:mb-10 text-platinum">RENOVATE <br class="hidden md:block">OR INNOVATE</h2>
+                    <p class="text-gray-400 text-lg md:text-xl leading-relaxed mb-8 md:mb-12">
                         Your legacy website is either a bridge or a barrier. We strip away the obsolete and install high-performance digital engines designed for international scalability.
                     </p>
-                    <div class="grid grid-cols-2 gap-8">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
                         <div>
-                            <h4 class="text-platinum font-bold text-xl mb-2">USA Hub</h4>
-                            <p class="text-xs text-gray-500 leading-relaxed">Technical rigor and corporate standards born in the American tech landscape.</p>
+                            <h4 class="text-platinum font-bold text-lg md:text-xl mb-2">USA Hub</h4>
+                            <p class="text-[11px] md:text-xs text-gray-500 leading-relaxed">Technical rigor and corporate standards born in the American tech landscape.</p>
                         </div>
                         <div>
-                            <h4 class="text-platinum font-bold text-xl mb-2">India Expansion</h4>
-                            <p class="text-xs text-gray-500 leading-relaxed">Scaling innovation across the world's most dynamic and emerging market.</p>
+                            <h4 class="text-platinum font-bold text-lg md:text-xl mb-2">India Expansion</h4>
+                            <p class="text-[11px] md:text-xs text-gray-500 leading-relaxed">Scaling innovation across the world's most dynamic and emerging market.</p>
                         </div>
                     </div>
                 </div>
                 <div class="reveal reveal-zoom">
-                    <div class="glass-card p-12 text-center border-t-4 border-gray-400">
-                        <i data-lucide="globe-2" class="w-16 h-16 text-platinum mx-auto mb-8"></i>
-                        <h3 class="text-2xl font-bold mb-4">Market Sovereignty</h3>
+                    <div class="glass-card p-8 md:p-12 text-center border-t-4 border-gray-400">
+                        <i data-lucide="globe-2" class="w-12 h-12 md:w-16 md:h-16 text-platinum mx-auto mb-6 md:mb-8"></i>
+                        <h3 class="text-xl md:text-2xl font-bold mb-4">Market Sovereignty</h3>
                         <p class="text-gray-500 text-sm">Every line of code is written to ensure your brand commands authority across Google and global social ecosystems.</p>
                     </div>
                 </div>
@@ -164,19 +187,19 @@
     <!-- Page 3: Gold Theme (Pricing Blocks) -->
     <section id="pricing" class="bg-black">
         <div id="gold-canvas" class="canvas-bg"></div>
-        <div class="max-w-7xl mx-auto px-8 relative z-10 w-full">
-            <div class="text-center mb-24 reveal reveal-zoom">
-                <h2 class="heading-font text-4xl md:text-6xl font-bold text-gold">GROWTH TIERS</h2>
-                <p class="text-gray-500 mt-4 tracking-widest uppercase text-[10px]">Strategic investments for Global Visionaries</p>
+        <div class="max-w-7xl mx-auto px-4 md:px-8 relative z-10 w-full">
+            <div class="text-center mb-16 md:mb-24 reveal reveal-zoom">
+                <h2 class="heading-font text-3xl md:text-6xl font-bold text-gold">GROWTH TIERS</h2>
+                <p class="text-gray-500 mt-4 tracking-widest uppercase text-[9px] md:text-[10px]">Strategic investments for Global Visionaries</p>
             </div>
 
-            <div class="grid lg:grid-cols-3 gap-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <!-- Pack 1 -->
-                <div class="glass-card p-10 reveal reveal-left pricing-card">
-                    <h3 class="heading-font text-lg font-bold mb-2">Core Website</h3>
-                    <p class="text-gray-500 text-[10px] mb-8 uppercase tracking-widest">Renovate or Fresh Build</p>
-                    <div class="text-5xl font-bold mb-10 text-gold">$500</div>
-                    <ul class="space-y-4 text-xs text-gray-400 mb-12">
+                <div class="glass-card p-8 md:p-10 reveal reveal-left pricing-card">
+                    <h3 class="heading-font text-base md:text-lg font-bold mb-2">Core Website</h3>
+                    <p class="text-gray-500 text-[9px] md:text-[10px] mb-6 md:mb-8 uppercase tracking-widest">Renovate or Fresh Build</p>
+                    <div class="text-4xl md:text-5xl font-bold mb-8 md:mb-10 text-gold">$500</div>
+                    <ul class="space-y-4 text-[11px] md:text-xs text-gray-400 mb-10 md:mb-12">
                         <li class="flex items-center gap-3"><i data-lucide="check" class="text-gold w-4"></i> High-Performance UI/UX</li>
                         <li class="flex items-center gap-3"><i data-lucide="check" class="text-gold w-4"></i> Mobile First Architecture</li>
                         <li class="flex items-center gap-3"><i data-lucide="check" class="text-gold w-4"></i> Core SEO Integration</li>
@@ -185,11 +208,11 @@
                 </div>
 
                 <!-- Pack 2 -->
-                <div class="glass-card p-10 reveal reveal-zoom pricing-card border-gold bg-zinc-900/40 scale-105 z-20">
+                <div class="glass-card p-8 md:p-10 reveal reveal-zoom pricing-card border-gold bg-zinc-900/40 lg:scale-105 z-20">
                     <div class="bg-gold text-black text-[8px] font-bold px-3 py-1 rounded-full w-fit mb-6 mx-auto">GLOBAL FAVORITE</div>
-                    <h3 class="heading-font text-lg font-bold mb-2">Social Power Pack</h3>
-                    <div class="text-5xl font-bold mb-10 text-gold">$700</div>
-                    <ul class="space-y-4 text-xs text-gray-300 mb-12">
+                    <h3 class="heading-font text-base md:text-lg font-bold mb-2">Social Power Pack</h3>
+                    <div class="text-4xl md:text-5xl font-bold mb-8 md:mb-10 text-gold">$700</div>
+                    <ul class="space-y-4 text-[11px] md:text-xs text-gray-300 mb-10 md:mb-12">
                         <li class="text-gold font-bold italic mb-4">Includes Core Website +</li>
                         <li class="flex items-center gap-3"><i data-lucide="linkedin" class="text-gold w-4"></i> LinkedIn Business Profile</li>
                         <li class="flex items-center gap-3"><i data-lucide="instagram" class="text-gold w-4"></i> IG, FB & YT Channels</li>
@@ -199,11 +222,11 @@
                 </div>
 
                 <!-- Pack 3 -->
-                <div class="glass-card p-10 reveal reveal-right pricing-card">
-                    <h3 class="heading-font text-lg font-bold mb-2">Premium Empire</h3>
-                    <p class="text-gray-500 text-[10px] mb-8 uppercase tracking-widest">Lifecycle Management</p>
-                    <div class="text-5xl font-bold mb-10 text-gold">$1000</div>
-                    <ul class="space-y-4 text-xs text-gray-400 mb-12">
+                <div class="glass-card p-8 md:p-10 reveal reveal-right pricing-card">
+                    <h3 class="heading-font text-base md:text-lg font-bold mb-2">Premium Empire</h3>
+                    <p class="text-gray-500 text-[9px] md:text-[10px] mb-6 md:mb-8 uppercase tracking-widest">Lifecycle Management</p>
+                    <div class="text-4xl md:text-5xl font-bold mb-8 md:mb-10 text-gold">$1000</div>
+                    <ul class="space-y-4 text-[11px] md:text-xs text-gray-400 mb-10 md:mb-12">
                         <li class="text-gold font-bold italic mb-4">Includes Social Pack +</li>
                         <li class="flex items-center gap-3"><i data-lucide="bar-chart" class="text-gold w-4"></i> Google Analytics Config</li>
                         <li class="flex items-center gap-3"><i data-lucide="clock" class="text-gold w-4"></i> 1 Year Full Maintenance</li>
@@ -218,19 +241,19 @@
     <!-- Page 4: Sapphire Theme (Multidimensional Performance) -->
     <section id="performance" class="bg-[#020617]">
         <div id="creative-canvas" class="canvas-bg"></div>
-        <div class="max-w-7xl mx-auto px-8 relative z-10 w-full">
-            <div class="text-center mb-20 reveal reveal-zoom">
-                <p class="text-blue-400 font-bold tracking-[0.6em] mb-4 uppercase text-[10px]">Technical Mastery & Athletics</p>
-                <h2 class="heading-font text-3xl md:text-6xl font-extrabold mb-4">MULTIDIMENSIONAL <br><span class="text-blue-500">PERFORMANCE</span></h2>
-                <p class="text-gray-500 max-w-2xl mx-auto text-lg leading-relaxed">Pushing the boundaries of what's possible through engineering, research, and technical discipline.</p>
+        <div class="max-w-7xl mx-auto px-4 md:px-8 relative z-10 w-full">
+            <div class="text-center mb-12 md:mb-20 reveal reveal-zoom">
+                <p class="text-blue-400 font-bold tracking-[0.4em] md:tracking-[0.6em] mb-4 uppercase text-[9px] md:text-[10px]">Technical Mastery & Athletics</p>
+                <h2 class="heading-font text-2xl md:text-6xl font-extrabold mb-4">MULTIDIMENSIONAL <br class="hidden md:block"><span class="text-blue-500">PERFORMANCE</span></h2>
+                <p class="text-gray-500 max-w-2xl mx-auto text-base md:text-lg leading-relaxed">Pushing the boundaries of what's possible through engineering, research, and technical discipline.</p>
             </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <!-- Quadcopter Research -->
-                <div class="lg:col-span-1 glass-card p-8 reveal reveal-left bg-blue-900/10 border-blue-500/30">
+                <div class="lg:col-span-1 glass-card p-6 md:p-8 reveal reveal-left bg-blue-900/10 border-blue-500/30">
                     <i data-lucide="navigation" class="w-8 h-8 text-blue-400 mb-6"></i>
-                    <h4 class="font-bold text-xl mb-4 text-white">Quadcopter Research</h4>
-                    <p class="text-gray-400 text-sm mb-8 leading-relaxed">Tutorials on building high-performance quadcopters for education and research. Utilizing advanced flight controllers and open-source ecosystems (ArduPilot/PX4).</p>
+                    <h4 class="font-bold text-lg md:text-xl mb-4 text-white">Quadcopter Research</h4>
+                    <p class="text-gray-400 text-sm mb-6 md:mb-8 leading-relaxed">Tutorials on building high-performance quadcopters for education and research. Utilizing advanced flight controllers and open-source ecosystems (ArduPilot/PX4).</p>
                     <ul class="text-[9px] text-blue-300 font-bold uppercase tracking-widest space-y-2 mb-6">
                         <li>• Advanced Flight Controllers</li>
                         <li>• Open Source Hardware</li>
@@ -239,13 +262,13 @@
                     <span class="text-[8px] font-bold text-blue-400">RESEARCH HUB OPEN</span>
                 </div>
                 <!-- Other Services -->
-                <div class="glass-card p-8 reveal reveal-zoom bg-blue-900/5">
+                <div class="glass-card p-6 md:p-8 reveal reveal-zoom bg-blue-900/5">
                     <i data-lucide="music" class="w-8 h-8 text-blue-500 mb-6"></i>
                     <h4 class="font-bold text-lg mb-4">Music Production</h4>
                     <p class="text-gray-500 text-[10px] mb-8 italic">Custom scores & engineering.</p>
                     <span class="text-[8px] font-bold tracking-widest text-blue-300">ENQUIRE FOR PRICE</span>
                 </div>
-                <div class="glass-card p-8 reveal reveal-zoom bg-emerald-900/5">
+                <div class="glass-card p-6 md:p-8 reveal reveal-zoom bg-emerald-900/5">
                     <i data-lucide="activity" class="w-8 h-8 text-emerald-500 mb-6"></i>
                     <h4 class="font-bold text-lg mb-4">Football Coaching</h4>
                     <p class="text-gray-500 text-[10px] mb-8 italic">Technical mastery on the field.</p>
@@ -258,55 +281,55 @@
     <!-- Page 5: Emerald & Gold (The Director) -->
     <section id="about" class="bg-[#022c22]">
         <div id="emerald-canvas" class="canvas-bg opacity-20"></div>
-        <div class="max-w-7xl mx-auto px-8 relative z-10 w-full">
-            <div class="grid lg:grid-cols-2 gap-24 items-center">
-                <div class="reveal reveal-left">
-                    <div class="relative group">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 relative z-10 w-full">
+            <div class="grid lg:grid-cols-2 gap-16 md:gap-24 items-center">
+                <div class="reveal reveal-left order-2 lg:order-1">
+                    <div class="relative group max-w-sm mx-auto lg:max-w-none">
                         <div class="absolute -inset-4 bg-gradient-to-tr from-gold to-emerald-400 opacity-20 blur-2xl group-hover:opacity-50 transition duration-1000"></div>
-                        <div class="glass-card p-12 relative bg-black aspect-square flex flex-col justify-center items-center text-center border-gold/30">
-                            <i data-lucide="shield-check" class="w-16 h-16 text-gold mb-6"></i>
-                            <h2 class="heading-font text-3xl font-bold mb-2">SANJAY KATHULA</h2>
-                            <p class="text-gold font-bold tracking-[0.2em] text-[10px] uppercase mb-1">Director & CEO</p>
-                            <p class="text-gray-400 font-semibold text-[9px] uppercase tracking-widest">Masters in Computer Science</p>
+                        <div class="glass-card p-8 md:p-12 relative bg-black aspect-square flex flex-col justify-center items-center text-center border-gold/30">
+                            <i data-lucide="shield-check" class="w-12 h-12 md:w-16 md:h-16 text-gold mb-6"></i>
+                            <h2 class="heading-font text-2xl md:text-3xl font-bold mb-2">SANJAY KATHULA</h2>
+                            <p class="text-gold font-bold tracking-[0.2em] text-[9px] md:text-[10px] uppercase mb-1">Director & CEO</p>
+                            <p class="text-gray-400 font-semibold text-[8px] md:text-[9px] uppercase tracking-widest">Masters in Computer Science</p>
                         </div>
                     </div>
                 </div>
-                <div class="reveal reveal-right">
-                    <h2 class="heading-font text-4xl font-bold mb-8">A <span class="text-gold">GLOBAL</span> VISION</h2>
-                    <p class="text-white text-xl font-light mb-8 italic">"From the USA to India—and soon, overseas."</p>
-                    <p class="text-emerald-100/60 leading-relaxed mb-10 text-base">
+                <div class="reveal reveal-right order-1 lg:order-2">
+                    <h2 class="heading-font text-3xl md:text-4xl font-bold mb-6 md:mb-8">A <span class="text-gold">GLOBAL</span> VISION</h2>
+                    <p class="text-white text-lg md:text-xl font-light mb-6 md:mb-8 italic">"From the USA to India—and soon, overseas."</p>
+                    <p class="text-emerald-100/60 leading-relaxed mb-8 md:mb-10 text-sm md:text-base">
                         With a <span class="text-white font-bold">Masters in Computer Science</span> and a foundation built in the <span class="text-white underline">USA</span>, Sanjay Kathula is leading the strategic expansion into <span class="text-gold underline">India</span>. We are bridging continents through research, ROI-driven code, and peak performance.
                     </p>
-                    <div class="space-y-6 mb-12">
+                    <div class="space-y-6 mb-10 md:mb-12">
                         <div class="flex gap-4">
-                            <div class="bg-gold/10 p-2 rounded-full"><i data-lucide="map-pin" class="text-gold w-4 h-4"></i></div>
+                            <div class="bg-gold/10 p-2 rounded-full h-fit"><i data-lucide="map-pin" class="text-gold w-4 h-4"></i></div>
                             <div>
                                 <h4 class="font-bold text-sm">Active: USA & India</h4>
                                 <p class="text-[10px] text-gray-400">Serving global clients from dual technical hubs.</p>
                             </div>
                         </div>
                         <div class="flex gap-4">
-                            <div class="bg-blue-500/10 p-2 rounded-full"><i data-lucide="plane-takeoff" class="text-blue-400 w-4 h-4"></i></div>
+                            <div class="bg-blue-500/10 p-2 rounded-full h-fit"><i data-lucide="plane-takeoff" class="text-blue-400 w-4 h-4"></i></div>
                             <div>
                                 <h4 class="font-bold text-sm">Expanding: Overseas</h4>
                                 <p class="text-[10px] text-gray-400">Future deployment to Europe and Middle East.</p>
                             </div>
                         </div>
                     </div>
-                    <button class="btn-elite bg-white text-black hover:bg-gold">Direct Consultation</button>
+                    <button class="w-full sm:w-auto btn-elite bg-white text-black hover:bg-gold">Direct Consultation</button>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer class="py-16 bg-black text-center border-t border-white/5">
-        <div class="heading-font text-xl font-bold text-gold mb-10">MIGHTY TECK LLC</div>
-        <div class="flex justify-center gap-10 text-gray-600 text-[10px] font-bold uppercase tracking-widest mb-10">
+    <footer class="py-16 bg-black text-center border-t border-white/5 px-4">
+        <div class="heading-font text-lg md:text-xl font-bold text-gold mb-10">MIGHTY TECK LLC</div>
+        <div class="flex justify-center gap-6 md:gap-10 text-gray-600 text-[9px] md:text-[10px] font-bold uppercase tracking-widest mb-10">
             <a href="#" class="hover:text-white transition-colors">LinkedIn</a>
             <a href="#" class="hover:text-white transition-colors">Instagram</a>
             <a href="#" class="hover:text-white transition-colors">Twitter</a>
         </div>
-        <p class="text-gray-800 text-[8px] tracking-[0.5em] uppercase">Executive Strategy by Sanjay Kathula</p>
+        <p class="text-gray-800 text-[8px] tracking-[0.3em] md:tracking-[0.5em] uppercase leading-loose">Executive Strategy by Sanjay Kathula</p>
     </footer>
 
     <script>
@@ -324,12 +347,16 @@
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
         // --- Multi-Theme 3D Engine ---
+        const scenes = [];
+
         function initScene(id, type) {
             const container = document.getElementById(id);
             if(!container) return;
+            
             const scene = new THREE.Scene();
             const camera = new THREE.PerspectiveCamera(75, container.clientWidth/container.clientHeight, 0.1, 1000);
             const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
             renderer.setSize(container.clientWidth, container.clientHeight);
             container.appendChild(renderer.domElement);
 
@@ -353,7 +380,10 @@
             }
 
             scene.add(mesh);
-            camera.position.z = 40;
+            camera.position.z = window.innerWidth < 768 ? 50 : 40;
+
+            const sceneObj = { renderer, scene, camera, mesh, container };
+            scenes.push(sceneObj);
 
             function animate() {
                 requestAnimationFrame(animate);
@@ -362,19 +392,25 @@
                 renderer.render(scene, camera);
             }
             animate();
-
-            window.addEventListener('resize', () => {
-                camera.aspect = container.clientWidth / container.clientHeight;
-                camera.updateProjectionMatrix();
-                renderer.setSize(container.clientWidth, container.clientHeight);
-            });
         }
+
+        window.addEventListener('resize', () => {
+            scenes.forEach(s => {
+                const width = s.container.clientWidth;
+                const height = s.container.clientHeight;
+                s.camera.aspect = width / height;
+                s.camera.position.z = window.innerWidth < 768 ? 50 : 40;
+                s.camera.updateProjectionMatrix();
+                s.renderer.setSize(width, height);
+            });
+        });
 
         window.onload = () => {
             initScene('diamond-canvas', 'diamond');
             initScene('platinum-canvas', 'platinum');
             initScene('gold-canvas', 'gold');
             initScene('creative-canvas', 'creative');
+            initScene('emerald-canvas', 'creative');
         };
     </script>
 </body>
