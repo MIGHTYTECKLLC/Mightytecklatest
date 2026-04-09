@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Mighty Teck LLC | Global Strategy</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -15,6 +15,10 @@
             --platinum: #e5e7eb;
             --gold: #d4af37;
             --sapphire: #0f172a;
+        }
+
+        * {
+            touch-action: manipulation; /* Improves mobile tap responsiveness */
         }
 
         body {
@@ -60,10 +64,14 @@
                         transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), 
                         filter 1.2s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .reveal-left { transform: translateX(-40px); }
-        .reveal-right { transform: translateX(40px); }
-        .reveal-zoom { transform: scale(0.95); }
+        .reveal-left { transform: translateX(-20px); }
+        .reveal-right { transform: translateX(20px); }
+        .reveal-zoom { transform: scale(0.98); }
         
+        @media (max-width: 768px) {
+            .reveal-left, .reveal-right { transform: translateY(20px); }
+        }
+
         .active.reveal { opacity: 1; filter: blur(0); transform: translate(0) scale(1); }
 
         .glass-card {
@@ -201,7 +209,7 @@
                     <button class="w-full btn-elite border border-white/10 hover:border-gold text-white">Inquire Now</button>
                 </div>
                 <!-- SOCIAL POWER -->
-                <div class="glass-card p-8 reveal reveal-zoom border-gold/50 bg-white/5 scale-105 shadow-2xl shadow-gold/10">
+                <div class="glass-card p-8 reveal reveal-zoom border-gold/50 bg-white/5 md:scale-105 shadow-2xl shadow-gold/10">
                     <div class="flex-grow">
                         <div class="flex justify-between items-start mb-4">
                             <h3 class="heading-font text-sm font-bold text-white">SOCIAL POWER</h3>
@@ -214,7 +222,6 @@
                             <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 text-gold"></i> Content Strategy Pack</li>
                         </ul>
                     </div>
-                    <!-- BUTTON ADDED HERE -->
                     <button class="w-full btn-elite bg-gold text-black hover:bg-white hover:scale-105 transform">Go Social</button>
                 </div>
                 <!-- EMPIRE -->
